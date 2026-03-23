@@ -1,59 +1,73 @@
-# AlmavivaFrontend
+Sistema de Gestión de Empleados (Almaviva)
+Este proyecto es una aplicación web de tipo Full Stack diseñada para gestionar registros de empleados. Permite realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) con seguridad mediante tokens JWT.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Tecnologías Utilizadas
+Backend: .NET 8 / C# (Web API)
 
-## Development server
+Frontend: Angular 17+ (Standalone Components)
 
-To start a local development server, run:
+Seguridad: JSON Web Tokens (JWT) para autenticación.
 
-```bash
+Estilos: Bootstrap 5 para una interfaz responsiva.
+
+Estructura del Proyecto
+1. Backend (.NET Web API)
+EmpleadosController.cs: Contiene los Endpoints de la API. Maneja la lógica de login, generación de tokens y manipulación de la lista de empleados.
+
+Empleado.cs: Modelo de datos que define las propiedades (Id, Nombre, Apellido, etc.).
+
+Program.cs: Configuración global (CORS, Autenticación JWT y serialización JSON).
+
+2. Frontend (Angular)
+Empleado.service.ts: Servicio que se comunica con la API mediante HttpClient.
+
+Empleados.component.ts: Lógica de la interfaz; maneja el formulario, la tabla y la reactividad.
+
+Auth.service.ts: Gestiona el almacenamiento del token en el localStorage y el estado de la sesión.
+
+Cómo Correr el Proyecto
+Paso 1: Levantar el Backend
+Abre la carpeta del servidor en Visual Studio o VS Code.
+
+Asegúrate de tener instalado el SDK de .NET 8.
+
+Ejecuta el comando:
+
+Bash
+dotnet run
+La API estará disponible en http://localhost:5023. Puedes ver la documentación en http://localhost:5023/swagger.
+
+Paso 2: Levantar el Frontend
+Navega a la carpeta del proyecto Angular en la terminal.
+
+Instala las dependencias (solo la primera vez):
+
+Bash
+npm install
+Inicia el servidor de desarrollo:
+
+Bash
 ng serve
-```
+Abre tu navegador en http://localhost:4200.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Cómo Funciona el Código
+Seguridad y Flujo de Datos
+Login: El usuario envía credenciales a /api/Empleados/login. Si son correctas (admin / 12345), el servidor devuelve un token firmado.
 
-## Code scaffolding
+Persistencia: Angular guarda ese token y lo envía en el Header de cada petición (Authorization: Bearer <token>).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+CORS: El servidor permite peticiones específicamente desde localhost:4200 para evitar bloqueos del navegador.
 
-```bash
-ng generate component component-name
-```
+Inmutabilidad: Al actualizar la lista, se usa el operador spread [...data]. Esto le indica a Angular que el array es nuevo y debe redibujar la tabla de inmediato.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Case Sensitivity: El backend está configurado para respetar las mayúsculas (PropertyNamingPolicy = null), asegurando que el Id de C# coincida con el Id de TypeScript.
 
-```bash
-ng generate --help
-```
+Reglas de Negocio
+Borrado Lógico: Al "Borrar" un empleado, no se elimina de la lista; su propiedad Estado cambia a false (Inactivo).
 
-## Building
+Validación: No se permiten registros con campos de Nombre, Apellido o Email vacíos.
 
-To build the project run:
+Credenciales de Acceso
+Usuario: admin
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Contraseña: 12345
