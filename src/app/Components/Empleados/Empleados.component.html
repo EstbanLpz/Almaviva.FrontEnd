@@ -1,0 +1,96 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+    <h2 class="text-primary fw-bold">Almaviva - Panel de Empleados</h2>
+    <button class="btn btn-dark btn-sm shadow-sm" (click)="logout()">Cerrar Sesión</button>
+  </div>
+
+  <div class="card shadow-sm mb-4 border-0 bg-light">
+    <div class="card-body">
+      <h5 class="fw-bold mb-3 text-secondary">
+        <i class="bi bi-person-plus-fill"></i> {{ editando ? 'Modificar Datos' : 'Registrar Nuevo' }}
+      </h5>
+      <div class="row g-2">
+        <div class="col-md-3">
+          <input [(ngModel)]="nuevo.Nombre" name="Nombre" placeholder="Nombre" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <input [(ngModel)]="nuevo.Apellido" name="Apellido" placeholder="Apellido" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <input [(ngModel)]="nuevo.Email" name="Email" type="email" placeholder="Correo (Email)" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <input [(ngModel)]="nuevo.Cargo" name="Cargo" placeholder="Cargo/Puesto" class="form-control">
+        </div>
+        
+        <div class="col-md-12 d-flex align-items-center gap-3 mt-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="swEstado" [(ngModel)]="nuevo.Estado" name="Estado">
+            <label class="form-check-label fw-bold" for="swEstado">
+              <span [class]="nuevo.Estado ? 'text-success' : 'text-danger'">
+                Empleado {{ nuevo.Estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </label>
+          </div>
+          
+          <button (click)="guardar()" 
+        class="btn btn-primary px-4 shadow-sm" 
+        [disabled]="!nuevo.Nombre.trim() || !nuevo.Apellido.trim() || !nuevo.Email.trim()">
+  {{ editando ? 'Actualizar Registro' : 'Crear Registro' }}
+</button>
+          
+          <button (click)="limpiar()" class="btn btn-outline-secondary px-4">
+            {{ editando ? 'Cancelar' : 'Limpiar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded border">
+    <table class="table table-hover align-middle mb-0 bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th style="width: 80px;">ID</th>
+          <th>Empleado</th>
+          <th>Email</th>
+          <th>Cargo</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of lista">
+          <td class="text-muted small">#{{ e.Id }}</td>
+          <td>
+            <div class="fw-bold">{{ e.Nombre }} {{ e.Apellido }}</div>
+          </td>
+          <td>{{ e.Email }}</td>
+          <td>
+            <span class="text-secondary small text-uppercase fw-semibold">
+              {{ e.Cargo || 'N/A' }}
+            </span>
+          </td>
+          <td>
+            <span [class]="e.Estado ? 'badge bg-success px-3' : 'badge bg-danger px-3'">
+              {{ e.Estado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td class="text-center">
+            <button (click)="prepararEditar(e)" class="btn btn-warning btn-sm me-1 shadow-sm">
+              <i class="bi bi-pencil"></i> Editar
+            </button>
+            <button (click)="borrar(e.Id)" class="btn btn-danger btn-sm shadow-sm">
+              <i class="bi bi-trash"></i> Borrar
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="lista.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">
+            No se encontraron empleados registrados.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

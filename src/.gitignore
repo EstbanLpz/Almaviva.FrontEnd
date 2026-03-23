@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Carpetas de compilación
+dist/
+.angular/
+
+# Archivos de log y temporales
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.editorconfig
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
